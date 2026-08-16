@@ -64,7 +64,7 @@ export default function TeamIndex({ members }: Props) {
                                 <tr key={m.id} className="hover:bg-gray-50 transition-colors">
                                     <td className="px-5 py-4">
                                         <div className="flex items-center gap-3">
-                                            <div className="w-9 h-9 rounded-full bg-[#683030] flex items-center justify-center flex-shrink-0">
+                                            <div className="w-9 h-9 rounded-full bg-navy-600 flex items-center justify-center flex-shrink-0">
                                                 <span className="text-white font-serif font-bold text-xs">{m.initials}</span>
                                             </div>
                                             <div>

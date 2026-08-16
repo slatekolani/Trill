@@ -81,7 +81,7 @@ export default function MembershipForm({ data, setData, errors, processing, subm
                     <label className="block text-xs font-medium text-gray-600 mb-1">Display Order</label>
                     <input type="number" min="0" value={data.sort_order} onChange={e => setData('sort_order', e.target.value)} className="w-full border border-gray-300 rounded-sm px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-gold-500 mb-5" />
                     <div className="flex gap-2">
-                        <button type="submit" disabled={processing} className="flex-1 bg-[#683030] hover:bg-[#572929] disabled:opacity-60 text-white text-sm font-semibold py-2.5 rounded-sm transition-colors">{processing ? 'Saving...' : submitLabel}</button>
+                        <button type="submit" disabled={processing} className="flex-1 bg-navy-600 hover:bg-navy-700 disabled:opacity-60 text-white text-sm font-semibold py-2.5 rounded-sm transition-colors">{processing ? 'Saving...' : submitLabel}</button>
                         <Link href="/admin/memberships" className="px-4 py-2.5 border border-gray-200 rounded-sm text-sm text-gray-500 hover:border-gray-300 transition-colors">Cancel</Link>
                     </div>
                 </div>
@@ -99,14 +99,14 @@ export default function MembershipForm({ data, setData, errors, processing, subm
                         <button
                             type="button"
                             onClick={() => { setLogoMode('url'); setData('logo_file', null); setFilePreview(null) }}
-                            className={`flex-1 py-2 transition-colors ${logoMode === 'url' ? 'bg-[#683030] text-white' : 'bg-gray-50 text-gray-500 hover:bg-gray-100'}`}
+                            className={`flex-1 py-2 transition-colors ${logoMode === 'url' ? 'bg-navy-600 text-white' : 'bg-gray-50 text-gray-500 hover:bg-gray-100'}`}
                         >
                             Enter URL
                         </button>
                         <button
                             type="button"
                             onClick={() => { setLogoMode('file'); setData('logo_url', '') }}
-                            className={`flex-1 py-2 transition-colors ${logoMode === 'file' ? 'bg-[#683030] text-white' : 'bg-gray-50 text-gray-500 hover:bg-gray-100'}`}
+                            className={`flex-1 py-2 transition-colors ${logoMode === 'file' ? 'bg-navy-600 text-white' : 'bg-gray-50 text-gray-500 hover:bg-gray-100'}`}
                         >
                             Upload File
                         </button>

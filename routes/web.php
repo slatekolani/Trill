@@ -13,22 +13,9 @@ use App\Http\Controllers\Public\BookConsultationController;
 use App\Http\Controllers\Public\MembershipController as PublicMembershipController;
 use App\Http\Controllers\Public\PracticeAreaController as PublicPracticeAreaController;
 use App\Http\Controllers\Public\SectorController as PublicSectorController;
-use App\Models\Membership;
 
 Route::get('/',                    [HomeController::class,     'index'])->name('home');
-Route::get('/about',               fn () => Inertia::render('About', [
-    'memberships' => Membership::active()
-        ->orderBy('sort_order')
-        ->get(['uuid', 'name', 'acronym', 'description', 'url', 'logo_url'])
-        ->map(fn ($membership) => [
-            'id'          => $membership->uuid,
-            'name'        => $membership->name,
-            'acronym'     => $membership->acronym,
-            'description' => $membership->description,
-            'url'         => $membership->url,
-            'logo_url'    => $membership->logo_url,
-        ]),
-]))->name('about');
+Route::get('/about',               fn () => Inertia::render('About'))->name('about');
 Route::get('/contact',             fn () => Inertia::render('Contact'))->name('contact');
 Route::post('/contact',            [ContactController::class,          'send'])->name('contact.send');
 Route::get('/book-consultation',   fn () => Inertia::render('BookConsultation'))->name('book-consultation');

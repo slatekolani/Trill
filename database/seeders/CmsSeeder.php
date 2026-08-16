@@ -450,10 +450,48 @@ class CmsSeeder extends Seeder
             ['footer_cta_text', 'Footer CTA Text', 'Footer', 'Our specialist advocates are ready to help. Get in touch today.'],
             ['footer_about', 'Footer About Text', 'Footer', 'A modern Tanzanian law firm providing strategic, practical, and commercially sound legal solutions to businesses, institutions, investors, and private clients.'],
             ['footer_license', 'Footer License Text', 'Footer', 'Licensed Notaries Public & Commissioners for Oath. Members of the Tanganyika Law Society.'],
+            ['contact_hero_eyebrow', 'Contact Hero Eyebrow', 'Contact', 'Reach Out'],
+            ['contact_hero_heading', 'Contact Hero Heading', 'Contact', 'Contact'],
+            ['contact_hero_subheading', 'Contact Hero Subheading', 'Contact', 'Our Team'],
         ];
 
+        $imageBlocks = [
+            ['about_hero_image', 'About Hero Image', 'About', 'https://images.unsplash.com/photo-1481627834876-b7833e8f5570?auto=format&fit=crop&w=1920&q=80'],
+            ['contact_hero_image', 'Contact Hero Image', 'Contact', 'https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=1920&q=80'],
+            ['consultation_hero_image', 'Consultation Hero Image', 'Consultation', 'https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=1920&q=80'],
+            ['practice_hero_image', 'Practice Areas Hero Image', 'Practice Areas', 'https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=1920&q=80'],
+            ['sectors_hero_image', 'Sectors Hero Image', 'Sectors', 'https://images.unsplash.com/photo-1486325212027-8081e485255e?auto=format&fit=crop&w=1920&q=80'],
+            ['team_hero_image', 'Team Hero Image', 'Team', 'https://images.unsplash.com/photo-1573164574511-73c773193279?q=80&w=2338&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'],
+            ['team_member_hero_image', 'Team Member Hero Image', 'Team', 'https://images.unsplash.com/photo-1573164574511-73c773193279?q=80&w=2338&auto=format&fit=crop'],
+            ['insights_hero_image', 'Insights Hero Image', 'Insights', 'https://images.unsplash.com/photo-1481627834876-b7833e8f5570?auto=format&fit=crop&w=1920&q=80'],
+            ['memberships_hero_image', 'Memberships Hero Image', 'Memberships', 'https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=1920&q=80'],
+            ['home_intro_image', 'Home Intro Image', 'Home', 'https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=1200&q=80'],
+        ];
+
+        $blocks = array_merge($blocks, [
+            ['team_hero_eyebrow', 'Team Hero Eyebrow', 'Team', 'The People'],
+            ['team_hero_heading', 'Team Hero Heading', 'Team', 'Our Legal'],
+            ['team_hero_subheading', 'Team Hero Subheading', 'Team', 'Team'],
+            ['team_hero_text', 'Team Hero Text', 'Team', 'Meet the dedicated advocates and legal professionals behind Trill & Associates Advocates. Each brings deep expertise, commitment, and a client-first philosophy to every matter they handle.'],
+            ['team_breadcrumb', 'Team Breadcrumb Label', 'Team', 'Our Team'],
+            ['insights_hero_eyebrow', 'Insights Hero Eyebrow', 'Insights', 'Knowledge Hub'],
+            ['insights_hero_heading', 'Insights Hero Heading', 'Insights', 'Legal Insights &'],
+            ['insights_hero_subheading', 'Insights Hero Subheading', 'Insights', 'Publications'],
+            ['insights_hero_text', 'Insights Hero Text', 'Insights', 'Legal updates, regulatory alerts, and thought leadership from the advocates of Trill & Associates, keeping you informed on the law that affects your business.'],
+            ['insights_breadcrumb', 'Insights Breadcrumb Label', 'Insights', 'Legal Insights'],
+            ['memberships_hero_eyebrow', 'Memberships Hero Eyebrow', 'Memberships', 'Professional Standing'],
+            ['memberships_hero_heading', 'Memberships Hero Heading', 'Memberships', 'Memberships'],
+            ['memberships_hero_subheading', 'Memberships Hero Subheading', 'Memberships', '& Affiliations'],
+            ['memberships_hero_text', 'Memberships Hero Text', 'Memberships', 'Our professional memberships and institutional affiliations reflect our commitment to ethical practice, continuing legal development, and responsible advocacy.'],
+            ['memberships_breadcrumb', 'Memberships Breadcrumb Label', 'Memberships', 'Memberships'],
+        ]);
+
         foreach ($blocks as [$key, $label, $group, $value]) {
-            ContentBlock::updateOrCreate(['key' => $key], compact('label', 'group', 'value'));
+            ContentBlock::updateOrCreate(['key' => $key], ['label' => $label, 'group' => $group, 'value' => $value, 'type' => 'text']);
+        }
+
+        foreach ($imageBlocks as [$key, $label, $group, $value]) {
+            ContentBlock::updateOrCreate(['key' => $key], ['label' => $label, 'group' => $group, 'value' => $value, 'type' => 'image']);
         }
     }
 }

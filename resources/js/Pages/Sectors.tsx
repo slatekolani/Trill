@@ -88,13 +88,13 @@ export default function Sectors({ sectors: managedSectors = [], contentBlocks = 
             />
 
             {/* ── HERO ── */}
-            <section className="relative min-h-[60vh] flex items-center overflow-hidden">
+            <section className="relative min-h-[75vh] flex items-center overflow-hidden">
                 <img
-                    src="https://images.unsplash.com/photo-1486325212027-8081e485255e?auto=format&fit=crop&w=1920&q=80"
+                    src={block(contentBlocks, 'sectors_hero_image', 'https://images.unsplash.com/photo-1486325212027-8081e485255e?auto=format&fit=crop&w=1920&q=80')}
                     alt="Industry sectors"
-                    className="absolute inset-0 w-full h-full object-cover"
+                    className="absolute inset-0 w-full h-full object-cover object-top"
                 />
-                <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(36,19,19,0.82)_0%,rgba(36,19,19,0.44)_46%,rgba(36,19,19,0.10)_76%),linear-gradient(to_top,rgba(104,48,48,0.88)_0%,rgba(104,48,48,0.36)_44%,transparent_78%)]" />
+                <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(27,15,12,0.82)_0%,rgba(27,15,12,0.44)_46%,rgba(27,15,12,0.10)_76%),linear-gradient(to_top,rgba(55,35,31,0.88)_0%,rgba(55,35,31,0.36)_44%,transparent_78%)]" />
                 <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-32 pb-20 w-full">
                     <div className="max-w-3xl">
                         <div className="flex items-center gap-2 text-sm mb-5">
@@ -133,7 +133,7 @@ export default function Sectors({ sectors: managedSectors = [], contentBlocks = 
                                         className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                                         loading="lazy"
                                     />
-                                    <div className="absolute inset-0 bg-gradient-to-t from-[#683030]/40 via-transparent to-transparent" />
+                                    <div className="absolute inset-0 bg-gradient-to-t from-navy-600/40 via-transparent to-transparent" />
                                     <div className="absolute bottom-4 left-5 right-5">
                                         <h2 className="font-serif text-white text-2xl font-bold drop-shadow-sm">
                                             {sector.title}

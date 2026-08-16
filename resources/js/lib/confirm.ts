@@ -14,7 +14,7 @@ interface AlertOptions {
 }
 
 const swalButtonClasses = {
-    confirmButton: 'inline-flex items-center justify-center bg-[#683030] hover:bg-[#572929] text-white font-semibold px-5 py-2.5 rounded-sm transition-colors text-sm',
+    confirmButton: 'inline-flex items-center justify-center bg-navy-600 hover:bg-navy-700 text-white font-semibold px-5 py-2.5 rounded-sm transition-colors text-sm',
     cancelButton: 'inline-flex items-center justify-center border border-gray-200 text-gray-600 hover:border-gray-300 font-semibold px-5 py-2.5 rounded-sm transition-colors text-sm',
 }
 

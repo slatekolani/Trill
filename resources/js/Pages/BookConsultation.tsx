@@ -72,7 +72,7 @@ export default function BookConsultation() {
                 title={block(contentBlocks, 'consultation_hero_heading', 'Book a')}
                 accent={block(contentBlocks, 'consultation_hero_subheading', 'Consultation')}
                 description={block(contentBlocks, 'consultation_hero_text', 'Take the first step. Complete the form below and one of our specialist advocates will be in touch within 24 hours to schedule your consultation.')}
-                image="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=1920&q=80"
+                image={block(contentBlocks, 'consultation_hero_image', 'https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=1920&q=80')}
                 imageAlt="Legal consultation"
                 current="Book a Consultation"
             />

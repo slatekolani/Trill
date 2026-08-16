@@ -1,7 +1,8 @@
-import { Link } from '@inertiajs/react'
+import { Link, usePage } from '@inertiajs/react'
 import MainLayout from '@/Layouts/MainLayout'
 import Seo from '@/Components/Seo'
 import PageHero from '@/Components/PageHero'
+import { block } from '@/lib/content'
 
 interface Article {
     id:          string
@@ -22,6 +23,7 @@ interface Props {
 const fallbackImg = 'https://images.unsplash.com/photo-1481627834876-b7833e8f5570?auto=format&fit=crop&w=800&q=80'
 
 export default function Insights({ articles }: Props) {
+    const { contentBlocks = {} } = usePage<{ contentBlocks?: Record<string, string> }>().props
     const featured = articles.find(a => a.is_featured)
     const rest = articles.filter(a => !a.is_featured)
 
@@ -33,13 +35,13 @@ export default function Insights({ articles }: Props) {
             />
 
             <PageHero
-                eyebrow="Knowledge Hub"
-                title="Legal Insights &"
-                accent="Publications"
-                description="Legal updates, regulatory alerts, and thought leadership from the advocates of Trill & Associates, keeping you informed on the law that affects your business."
-                image="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?auto=format&fit=crop&w=1920&q=80"
+                eyebrow={block(contentBlocks, 'insights_hero_eyebrow', 'Knowledge Hub')}
+                title={block(contentBlocks, 'insights_hero_heading', 'Legal Insights &')}
+                accent={block(contentBlocks, 'insights_hero_subheading', 'Publications')}
+                description={block(contentBlocks, 'insights_hero_text', 'Legal updates, regulatory alerts, and thought leadership from the advocates of Trill & Associates, keeping you informed on the law that affects your business.')}
+                image={block(contentBlocks, 'insights_hero_image', 'https://images.unsplash.com/photo-1481627834876-b7833e8f5570?auto=format&fit=crop&w=1920&q=80')}
                 imageAlt="Legal library"
-                current="Legal Insights"
+                current={block(contentBlocks, 'insights_breadcrumb', 'Legal Insights')}
             />
 
             {/* ── FEATURED ARTICLE ── */}
@@ -60,7 +62,7 @@ export default function Insights({ articles }: Props) {
                                     alt={featured.title}
                                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                                 />
-                                <div className="absolute inset-0 bg-[#683030]/14 group-hover:bg-[#683030]/8 transition-colors duration-300" />
+                                <div className="absolute inset-0 bg-navy-600/14 group-hover:bg-navy-600/8 transition-colors duration-300" />
                             </div>
                             <div className="p-10 lg:p-12 flex flex-col justify-center">
                                 <div className="flex items-center gap-3 mb-5">
@@ -107,9 +109,11 @@ export default function Insights({ articles }: Props) {
                                             src={article.hero_img ?? fallbackImg}
                                             alt={article.title}
                                             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                                            loading="lazy"
+                                            decoding="async"
                                         />
-                                        <div className="absolute inset-0 bg-[#683030]/12 group-hover:bg-[#683030]/10 transition-colors duration-300" />
-                                        <span className="absolute top-4 left-4 text-xs bg-[#683030]/80 backdrop-blur-sm text-gold-400 tracking-[0.2em] uppercase font-medium px-3 py-1 rounded-full">
+                                        <div className="absolute inset-0 bg-navy-600/12 group-hover:bg-navy-600/10 transition-colors duration-300" />
+                                        <span className="absolute top-4 left-4 text-xs bg-navy-600/80 backdrop-blur-sm text-gold-400 tracking-[0.2em] uppercase font-medium px-3 py-1 rounded-full">
                                             {article.category}
                                         </span>
                                     </div>

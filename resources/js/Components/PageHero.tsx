@@ -24,9 +24,9 @@ export default function PageHero({
             <img
                 src={image}
                 alt={imageAlt}
-                className="absolute inset-0 h-full w-full object-cover"
+                className="absolute inset-0 h-full w-full object-cover object-top"
             />
-            <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(36,19,19,0.82)_0%,rgba(36,19,19,0.44)_46%,rgba(36,19,19,0.10)_76%),linear-gradient(to_top,rgba(104,48,48,0.88)_0%,rgba(104,48,48,0.36)_44%,transparent_78%)]" />
+            <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(27,15,12,0.82)_0%,rgba(27,15,12,0.44)_46%,rgba(27,15,12,0.10)_76%),linear-gradient(to_top,rgba(55,35,31,0.88)_0%,rgba(55,35,31,0.36)_44%,transparent_78%)]" />
             <div className="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-gold-500 via-gold-300 to-transparent" />
 
             <div className="relative z-10 mx-auto w-full max-w-7xl px-4 pb-16 pt-36 sm:px-6 lg:px-8 lg:pb-20">

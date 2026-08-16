@@ -2,10 +2,9 @@ import { usePage } from '@inertiajs/react'
 import MainLayout from '@/Layouts/MainLayout'
 import Seo from '@/Components/Seo'
 import PageHero from '@/Components/PageHero'
-import MembershipsSection, { PublicMembership } from '@/Components/MembershipsSection'
 import { block } from '@/lib/content'
 
-export default function About({ memberships = [] }: { memberships?: PublicMembership[] }) {
+export default function About() {
     const { contentBlocks = {} } = usePage<{ contentBlocks?: Record<string, string> }>().props
 
     return (
@@ -20,7 +19,7 @@ export default function About({ memberships = [] }: { memberships?: PublicMember
                 title={block(contentBlocks, 'about_hero_heading', 'About Our')}
                 accent={block(contentBlocks, 'about_hero_subheading', 'Firm')}
                 description={block(contentBlocks, 'about_hero_text', 'For over 15 years, Trill & Associates Advocates has provided strategic, practical, and commercially sound legal counsel from Dar-es-Salaam.')}
-                image="https://images.unsplash.com/photo-1481627834876-b7833e8f5570?auto=format&fit=crop&w=1920&q=80"
+                image={block(contentBlocks, 'about_hero_image', 'https://images.unsplash.com/photo-1481627834876-b7833e8f5570?auto=format&fit=crop&w=1920&q=80')}
                 imageAlt="Law library"
                 current="About Us"
             />
@@ -58,8 +57,6 @@ export default function About({ memberships = [] }: { memberships?: PublicMember
                     </div>
                 </div>
             </section>
-
-            <MembershipsSection memberships={memberships} variant="light" />
 
             <section className="bg-white border-y border-gold-100">
                 <div className="grid lg:grid-cols-2">

@@ -1,5 +1,4 @@
 import { Link, usePage } from '@inertiajs/react'
-import { useEffect, useMemo, useState } from 'react'
 import MainLayout from '@/Layouts/MainLayout'
 import HeroCarousel from '@/Components/HeroCarousel'
 import MembershipsSection, { PublicMembership } from '@/Components/MembershipsSection'
@@ -125,54 +124,6 @@ export default function Home({ latestArticles, heroSlides = [], practiceAreas: m
     const displayedPracticeAreas = managedPracticeAreas.length
         ? managedPracticeAreas
         : practiceAreas.map((area) => ({ ...area, image_url: null }))
-    const practiceIntroFeatures = useMemo(
-        () => managedPracticeAreas
-            .map((area) => ({ ...area, type: 'Practice Area' as const }))
-            .filter((item) => item.image_url),
-        [managedPracticeAreas],
-    )
-    const sectorIntroFeatures = useMemo(
-        () => sectors
-            .map((sector) => ({ ...sector, type: 'Sector' as const }))
-            .filter((item) => item.image_url),
-        [sectors],
-    )
-    const [practiceIntroFeatureIndex, setPracticeIntroFeatureIndex] = useState(0)
-    const [sectorIntroFeatureIndex, setSectorIntroFeatureIndex] = useState(0)
-    const primaryIntroFeature = practiceIntroFeatures[practiceIntroFeatureIndex % Math.max(practiceIntroFeatures.length, 1)]
-    const secondaryIntroFeature = sectorIntroFeatures[sectorIntroFeatureIndex % Math.max(sectorIntroFeatures.length, 1)]
-
-    useEffect(() => {
-        setPracticeIntroFeatureIndex(0)
-    }, [practiceIntroFeatures.length])
-
-    useEffect(() => {
-        setSectorIntroFeatureIndex(0)
-    }, [sectorIntroFeatures.length])
-
-    useEffect(() => {
-        if (practiceIntroFeatures.length < 2) {
-            return
-        }
-
-        const timer = window.setInterval(() => {
-            setPracticeIntroFeatureIndex((current) => (current + 1) % practiceIntroFeatures.length)
-        }, 6200)
-
-        return () => window.clearInterval(timer)
-    }, [practiceIntroFeatures.length])
-
-    useEffect(() => {
-        if (sectorIntroFeatures.length < 2) {
-            return
-        }
-
-        const timer = window.setInterval(() => {
-            setSectorIntroFeatureIndex((current) => (current + 1) % sectorIntroFeatures.length)
-        }, 8300)
-
-        return () => window.clearInterval(timer)
-    }, [sectorIntroFeatures.length])
 
     const websiteSchema = {
         '@context': 'https://schema.org',
@@ -194,7 +145,7 @@ export default function Home({ latestArticles, heroSlides = [], practiceAreas: m
             <HeroCarousel slides={heroSlides} />
 
             {/* ── FIRM INTRODUCTION ── */}
-            <section className="bg-[#241313] py-20 text-white">
+            <section className="bg-navy-950 py-20 text-white">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <div className="grid lg:grid-cols-[0.95fr_1.05fr] gap-16 items-center">
                         <div>
@@ -227,114 +178,24 @@ export default function Home({ latestArticles, heroSlides = [], practiceAreas: m
                                     </div>
                                 </a>
                             </div>
-                            {(primaryIntroFeature || secondaryIntroFeature) && (
-                                <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:hidden">
-                                    {[primaryIntroFeature, secondaryIntroFeature].filter(Boolean).map((feature) => (
-                                        <Link
-                                            key={`${feature!.type}-${feature!.id}`}
-                                            href={feature!.href}
-                                            className="group overflow-hidden border border-gold-300/30 bg-white/5"
-                                        >
-                                            <div className="relative aspect-[4/3] overflow-hidden bg-[#683030]">
-                                                <img
-                                                    src={feature!.image_url ?? ''}
-                                                    alt={feature!.title}
-                                                    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                                                />
-                                                <div className="absolute inset-0 bg-gradient-to-t from-[#241313]/90 via-[#241313]/20 to-transparent" />
-                                                <span className="absolute left-4 top-4 border border-gold-300/50 bg-[#241313]/70 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.24em] text-gold-200">
-                                                    {feature!.type}
-                                                </span>
-                                            </div>
-                                            <div className="p-4">
-                                                <h3 className="font-serif text-lg font-semibold leading-tight text-white">
-                                                    {feature!.title}
-                                                </h3>
-                                                <p className="mt-2 line-clamp-2 text-sm leading-6 text-white/65">
-                                                    {feature!.desc}
-                                                </p>
-                                            </div>
-                                        </Link>
-                                    ))}
-                                </div>
-                            )}
                         </div>
 
-                        {/* Visual collage */}
-                        <div className="relative hidden h-[470px] lg:block">
-                            {primaryIntroFeature ? (
-                                <Link
-                                    href={primaryIntroFeature.href}
-                                    className="image-ready-frame group absolute top-0 left-0 h-80 w-[72%]"
-                                >
-                                    <img
-                                        src={primaryIntroFeature.image_url ?? ''}
-                                        alt={primaryIntroFeature.title}
-                                        className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                                    />
-                                    <div className="absolute inset-0 bg-gradient-to-t from-[#241313]/88 via-[#241313]/18 to-transparent" />
-                                    <div className="absolute bottom-0 left-0 right-0 z-10 p-6">
-                                        <span className="mb-3 inline-flex border border-gold-300/50 bg-[#241313]/70 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.24em] text-gold-200">
-                                            {primaryIntroFeature.type}
-                                        </span>
-                                        <h3 className="font-serif text-xl font-semibold leading-tight text-white">
-                                            {primaryIntroFeature.title}
-                                        </h3>
-                                        <p className="mt-2 line-clamp-2 text-sm leading-6 text-white/75">
-                                            {primaryIntroFeature.desc}
-                                        </p>
-                                    </div>
-                                </Link>
-                            ) : (
-                                <div className="image-ready-frame absolute top-0 left-0 h-80 w-[72%]">
-                                    <img
-                                        src="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=900&q=80"
-                                        alt="Legal expertise"
-                                        className="h-full w-full object-cover"
-                                    />
-                                    <div className="absolute inset-0 bg-[#683030]/16" />
-                                </div>
-                            )}
-                            {secondaryIntroFeature ? (
-                                <Link
-                                    href={secondaryIntroFeature.href}
-                                    className="image-ready-frame group absolute bottom-0 right-0 h-64 w-[64%]"
-                                >
-                                    <img
-                                        src={secondaryIntroFeature.image_url ?? ''}
-                                        alt={secondaryIntroFeature.title}
-                                        className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                                    />
-                                    <div className="absolute inset-0 bg-gradient-to-t from-[#241313]/90 via-[#241313]/16 to-transparent" />
-                                    <div className="absolute bottom-0 left-0 right-0 z-10 p-5">
-                                        <span className="mb-2 inline-flex border border-gold-300/50 bg-[#241313]/70 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.24em] text-gold-200">
-                                            {secondaryIntroFeature.type}
-                                        </span>
-                                        <h3 className="font-serif text-lg font-semibold leading-tight text-white">
-                                            {secondaryIntroFeature.title}
-                                        </h3>
-                                        <p className="mt-2 line-clamp-2 text-xs leading-5 text-white/75">
-                                            {secondaryIntroFeature.desc}
-                                        </p>
-                                    </div>
-                                </Link>
-                            ) : (
-                                <div className="image-ready-frame absolute bottom-0 right-0 h-64 w-[64%]">
-                                    <img
-                                        src="https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=800&q=80"
-                                        alt="Client partnership"
-                                        className="h-full w-full object-cover"
-                                    />
-                                    <div className="absolute inset-0 bg-[#683030]/10" />
-                                </div>
-                            )}
-                            <div className="absolute -top-5 right-12 h-28 w-28 border border-gold-400/50" />
+                        {/* Visual */}
+                        <div className="relative h-72 overflow-hidden border border-gold-300/30 sm:h-96 lg:h-[470px]">
+                            <img
+                                src={block(contentBlocks, 'home_intro_image', 'https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=1200&q=80')}
+                                alt="Trill & Associates Advocates"
+                                className="h-full w-full object-cover"
+                                loading="lazy"
+                                decoding="async"
+                            />
+                            <div className="absolute inset-0 bg-navy-600/10" />
                         </div>
                     </div>
                 </div>
             </section>
 
-            <MembershipsSection memberships={memberships} variant="white" />
+            <MembershipsSection memberships={memberships} variant="white" layout="badges" />
 
             {/* ── PRACTICE AREAS ── */}
             <section className="py-20 bg-white border-y border-gold-100">
@@ -355,9 +216,9 @@ export default function Home({ latestArticles, heroSlides = [], practiceAreas: m
                             <Link key={area.title} href={area.href} className="group relative min-h-[310px] overflow-hidden border-b border-r border-gold-200 bg-white p-7 transition-colors duration-300 hover:bg-gold-50">
                                 <span className="absolute right-6 top-6 font-serif text-5xl text-gold-100 transition-colors duration-300 group-hover:text-gold-200">{String(index + 1).padStart(2, '0')}</span>
                                 {area.image_url ? (
-                                    <img src={area.image_url} alt={area.title} className="relative z-10 mb-5 aspect-[4/3] w-full object-cover border border-gold-100" />
+                                    <img src={area.image_url} alt={area.title} className="relative z-10 mb-5 aspect-[4/3] w-full object-cover border border-gold-100" loading="lazy" decoding="async" />
                                 ) : (
-                                    <div className="relative z-10 inline-flex items-center justify-center w-13 h-13 bg-gold-100 text-navy-950 mb-5 p-3.5 group-hover:bg-[#683030] group-hover:text-white transition-colors duration-300">
+                                    <div className="relative z-10 inline-flex items-center justify-center w-13 h-13 bg-gold-100 text-navy-950 mb-5 p-3.5 group-hover:bg-navy-600 group-hover:text-white transition-colors duration-300">
                                         {'icon' in area ? area.icon : null}
                                     </div>
                                 )}
@@ -414,15 +275,17 @@ export default function Home({ latestArticles, heroSlides = [], practiceAreas: m
                                     href={`/insights/${article.slug}`}
                                     className="group bg-white border border-gold-200 rounded-sm overflow-hidden hover:border-gold-500 transition-all duration-300"
                                 >
-                                    <div className="relative h-44 overflow-hidden bg-[#683030]">
+                                    <div className="relative h-44 overflow-hidden bg-navy-600">
                                         {article.hero_img && (
                                             <img
                                                 src={article.hero_img}
                                                 alt={article.title}
                                                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                                                loading="lazy"
+                                                decoding="async"
                                             />
                                         )}
-                                        <div className="absolute inset-0 bg-[#683030]/16 group-hover:bg-[#683030]/14 transition-colors duration-300" />
+                                        <div className="absolute inset-0 bg-navy-600/16 group-hover:bg-navy-600/14 transition-colors duration-300" />
                                         <span className="absolute top-4 left-4 text-gold-400 text-xs tracking-[0.25em] uppercase font-medium border border-gold-500/40 px-3 py-1 rounded-full">
                                             {article.category}
                                         </span>
@@ -462,13 +325,13 @@ export default function Home({ latestArticles, heroSlides = [], practiceAreas: m
                         {block(contentBlocks, 'home_cta_text', 'Schedule a consultation with one of our specialist advocates. We are ready to help you navigate your legal challenges with confidence and clarity.')}
                     </p>
                     <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                        <Link href="/book-consultation" className="inline-flex items-center justify-center gap-2 bg-[#683030] hover:bg-[#572929] text-white font-semibold px-10 py-4 rounded-sm transition-all duration-300 tracking-wide uppercase text-sm">
+                        <Link href="/book-consultation" className="inline-flex items-center justify-center gap-2 bg-navy-600 hover:bg-navy-700 text-white font-semibold px-10 py-4 rounded-sm transition-all duration-300 tracking-wide uppercase text-sm">
                             <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
                                 <path strokeLinecap="round" strokeLinejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5" />
                             </svg>
                             Book a Consultation
                         </Link>
-                        <a href="tel:+255718694863" className="inline-flex items-center justify-center gap-2 border border-navy-950 text-navy-950 hover:bg-[#683030] hover:text-white font-semibold px-10 py-4 rounded-sm transition-all duration-300 tracking-wide uppercase text-sm">
+                        <a href="tel:+255718694863" className="inline-flex items-center justify-center gap-2 border border-navy-950 text-navy-950 hover:bg-navy-600 hover:text-white font-semibold px-10 py-4 rounded-sm transition-all duration-300 tracking-wide uppercase text-sm">
                             <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
                                 <path strokeLinecap="round" strokeLinejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
                             </svg>

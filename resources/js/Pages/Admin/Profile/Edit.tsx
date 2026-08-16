@@ -140,7 +140,7 @@ export default function EditProfile({ profile }: Props) {
                         <button
                             type="submit"
                             disabled={processing}
-                            className="bg-[#683030] hover:bg-[#572929] disabled:opacity-60 text-white text-sm font-semibold px-5 py-2.5 rounded-sm transition-colors"
+                            className="bg-navy-600 hover:bg-navy-700 disabled:opacity-60 text-white text-sm font-semibold px-5 py-2.5 rounded-sm transition-colors"
                         >
                             {processing ? 'Saving...' : 'Save Profile'}
                         </button>

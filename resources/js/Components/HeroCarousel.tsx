@@ -79,7 +79,7 @@ export default function HeroCarousel({ slides = [] }: { slides?: HeroSlide[] }) 
 
     return (
         <section
-            className="relative min-h-[720px] overflow-hidden bg-[#683030] pt-24 lg:min-h-screen lg:pt-0"
+            className="relative min-h-[720px] overflow-hidden bg-navy-600 pt-24 lg:min-h-screen lg:pt-0"
             onMouseEnter={() => setPaused(true)}
             onMouseLeave={() => setPaused(false)}
         >
@@ -93,43 +93,39 @@ export default function HeroCarousel({ slides = [] }: { slides?: HeroSlide[] }) 
                     <img
                         src={slide.image || fallbackSlides[0].image || ''}
                         alt={slide.title}
-                        className="absolute inset-0 h-full w-full object-cover transition-transform duration-[9000ms] ease-out"
+                        className="absolute inset-0 h-full w-full object-cover object-top transition-transform duration-[9000ms] ease-out"
                         style={{ transform: i === current ? 'scale(1)' : 'scale(1.04)' }}
                         loading={i === 0 ? 'eager' : 'lazy'}
                     />
-                    <div className="absolute inset-0 bg-[#241313]/55 sm:bg-[#241313]/45 lg:bg-transparent" />
-                    <div className="absolute inset-0 bg-[linear-gradient(to_top,rgba(68,28,28,0.94)_0%,rgba(104,48,48,0.70)_36%,rgba(104,48,48,0.30)_62%,rgba(28,23,20,0.10)_82%,transparent_100%)]" />
-                    <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(28,23,20,0.62)_0%,rgba(28,23,20,0.34)_34%,rgba(28,23,20,0.10)_62%,transparent_84%)]" />
+                    <div className="absolute inset-0 bg-navy-950/30" />
+                    <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(27,15,12,0.72)_0%,rgba(27,15,12,0.58)_38%,rgba(27,15,12,0.18)_70%,rgba(27,15,12,0.06)_100%)]" />
                 </div>
             ))}
 
             <div className="relative z-20 flex min-h-[720px] items-center lg:min-h-screen">
                 <div className="mx-auto w-full max-w-7xl px-4 pb-16 pt-10 sm:px-6 lg:px-8 lg:pb-20 lg:pt-32">
-                    <div className="max-w-3xl lg:pl-8">
+                    <div className="max-w-4xl border-l border-gold-300/50 pl-6 sm:pl-10 lg:ml-8 lg:pl-14">
                         <div
                             key={`badge-${current}`}
-                            className="mb-5 inline-flex items-center gap-3 animate-fade-in-up md:mb-7"
+                            className="mb-6 inline-flex items-center gap-3 animate-fade-in-up md:mb-8"
                             style={{ animationDelay: '0.1s', animationFillMode: 'both' }}
                         >
-                            <span className="h-px w-12 bg-gold-400" />
-                            <span className="text-gold-300 text-[0.68rem] font-semibold uppercase tracking-[0.28em] sm:text-xs">
+                            <span className="text-gold-300 text-[0.68rem] font-bold uppercase tracking-[0.24em] sm:text-xs">
                                 {activeSlides[current].badge}
                             </span>
                         </div>
 
                         <h1
                             key={`title-${current}`}
-                            className="max-w-3xl font-serif text-[2.65rem] font-semibold leading-[1.03] text-white animate-fade-in-up sm:text-5xl lg:text-6xl xl:text-7xl text-balance"
+                            className="max-w-4xl font-serif text-4xl font-bold leading-[1.12] tracking-[-0.035em] text-white animate-fade-in-up sm:text-5xl lg:text-6xl xl:text-[4.5rem] text-balance"
                             style={{ animationDelay: '0.2s', animationFillMode: 'both' }}
                         >
                             {activeSlides[current].title}
                         </h1>
 
-                        <div className="mt-6 h-px w-28 bg-gold-500 md:mt-7" />
-
                         <p
                             key={`desc-${current}`}
-                            className="mt-5 max-w-2xl text-base leading-8 text-white/90 animate-fade-in-up md:mt-6 md:text-lg"
+                            className="mt-7 max-w-xl text-base leading-8 text-white/80 animate-fade-in-up md:text-lg"
                             style={{ animationDelay: '0.35s', animationFillMode: 'both' }}
                         >
                             {activeSlides[current].description}
@@ -146,7 +142,7 @@ export default function HeroCarousel({ slides = [] }: { slides?: HeroSlide[] }) 
                                     <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
                                 </svg>
                             </Link>
-                            <Link href="/practice-areas" className="inline-flex items-center justify-center gap-2 border border-white/70 px-8 py-4 text-sm font-semibold uppercase tracking-wide text-white transition-all duration-300 hover:bg-white hover:text-[#572929]">
+                            <Link href="/practice-areas" className="inline-flex items-center justify-center gap-2 border-b border-white/70 px-2 py-4 text-xs font-semibold uppercase tracking-[0.14em] text-white transition-all duration-300 hover:border-gold-300 hover:text-gold-300 sm:ml-4">
                                 View Expertise
                             </Link>
                         </div>
@@ -155,10 +151,16 @@ export default function HeroCarousel({ slides = [] }: { slides?: HeroSlide[] }) 
                 </div>
             </div>
 
+            <div className="absolute bottom-10 left-1/2 z-30 hidden w-full max-w-7xl -translate-x-1/2 items-end justify-end px-8 lg:flex">
+                <p className="mr-28 text-[10px] font-semibold uppercase tracking-[0.22em] text-white/55">
+                    Dar es Salaam · Tanzania
+                </p>
+            </div>
+
             <button
                 onClick={prev}
                 aria-label="Previous slide"
-                className="absolute right-20 top-1/2 z-30 hidden h-11 w-11 -translate-y-1/2 items-center justify-center border border-gold-300 bg-gold-50/85 text-[#683030] backdrop-blur-md transition-all duration-300 hover:bg-white lg:flex"
+                className="absolute right-20 top-1/2 z-30 hidden h-11 w-11 -translate-y-1/2 items-center justify-center border border-gold-300 bg-gold-50/85 text-navy-600 backdrop-blur-md transition-all duration-300 hover:bg-white lg:flex"
             >
                 <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
@@ -167,7 +169,7 @@ export default function HeroCarousel({ slides = [] }: { slides?: HeroSlide[] }) 
             <button
                 onClick={next}
                 aria-label="Next slide"
-                className="absolute right-8 top-1/2 z-30 hidden h-11 w-11 -translate-y-1/2 items-center justify-center border border-gold-300 bg-gold-50/85 text-[#683030] backdrop-blur-md transition-all duration-300 hover:bg-white lg:flex"
+                className="absolute right-8 top-1/2 z-30 hidden h-11 w-11 -translate-y-1/2 items-center justify-center border border-gold-300 bg-gold-50/85 text-navy-600 backdrop-blur-md transition-all duration-300 hover:bg-white lg:flex"
             >
                 <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
@@ -189,7 +191,7 @@ export default function HeroCarousel({ slides = [] }: { slides?: HeroSlide[] }) 
                 ))}
             </div>
 
-            <div className="absolute bottom-8 left-4 z-30 text-sm font-mono text-white/70 sm:left-6 lg:left-auto lg:right-8 lg:bottom-24">
+            <div className="absolute bottom-8 left-4 z-30 text-sm text-white/70 sm:left-6 lg:left-auto lg:right-8 lg:bottom-24">
                 <span className="font-semibold text-gold-300">{String(current + 1).padStart(2, '0')}</span>
                 <span className="mx-1">/</span>
                 {String(activeSlides.length).padStart(2, '0')}

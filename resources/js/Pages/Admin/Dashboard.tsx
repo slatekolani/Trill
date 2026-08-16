@@ -37,7 +37,7 @@ const statCards = (stats: Stats) => [
                 <path strokeLinecap="round" strokeLinejoin="round" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z" />
             </svg>
         ),
-        color: 'bg-gold-50 text-[#683030]',
+        color: 'bg-gold-50 text-navy-600',
         href: '/admin/articles',
     },
     {
@@ -92,7 +92,7 @@ const statCards = (stats: Stats) => [
                 <path strokeLinecap="round" strokeLinejoin="round" d="M9 12.75l2.25 2.25L15 9.75M12 3.75l7.5 3v5.25c0 4.739-3.13 8.96-7.5 10.25-4.37-1.29-7.5-5.511-7.5-10.25V6.75l7.5-3z" />
             </svg>
         ),
-        color: 'bg-navy-50 text-[#683030]',
+        color: 'bg-navy-50 text-navy-600',
         href: '/admin/memberships',
     },
 ]
@@ -155,7 +155,7 @@ export default function Dashboard({ stats, recentArticles }: Props) {
                     </div>
                 </div>
 
-                <div className="bg-[#683030] rounded-sm shadow-sm p-6">
+                <div className="bg-navy-600 rounded-sm shadow-sm p-6">
                     <h2 className="font-serif text-white font-semibold text-base mb-1">Content Summary</h2>
                     <p className="text-gray-400 text-xs mb-4">Trill &amp; Associates Admin Portal</p>
                     <div className="space-y-3">

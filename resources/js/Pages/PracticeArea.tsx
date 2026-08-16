@@ -245,7 +245,7 @@ export default function PracticeArea({ slug, area: managedArea }: Props) {
                     alt={area.title}
                     className="absolute inset-0 w-full h-full object-cover"
                 />
-                <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(36,19,19,0.82)_0%,rgba(36,19,19,0.44)_46%,rgba(36,19,19,0.10)_76%),linear-gradient(to_top,rgba(104,48,48,0.88)_0%,rgba(104,48,48,0.36)_44%,transparent_78%)]" />
+                <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(27,15,12,0.82)_0%,rgba(27,15,12,0.44)_46%,rgba(27,15,12,0.10)_76%),linear-gradient(to_top,rgba(55,35,31,0.88)_0%,rgba(55,35,31,0.36)_44%,transparent_78%)]" />
                 <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-32 pb-20 w-full">
                     <div className="max-w-3xl">
                         <div className="inline-flex items-center gap-2 text-sm mb-5">
@@ -317,7 +317,7 @@ export default function PracticeArea({ slug, area: managedArea }: Props) {
                             </div>
 
                             {/* Why Trill */}
-                            <div className="bg-[#683030] rounded-sm p-8">
+                            <div className="bg-navy-600 rounded-sm p-8">
                                 <p className="text-gold-400 text-xs tracking-[0.3em] uppercase font-medium mb-3">Why Choose Trill</p>
                                 <p className="text-white font-serif text-xl font-semibold leading-relaxed mb-0">
                                     {area.whyTrill ?? 'Our team brings deep expertise, commercial awareness, and a genuine commitment to delivering outcomes for our clients.'}
@@ -337,7 +337,7 @@ export default function PracticeArea({ slug, area: managedArea }: Props) {
                                 <p className="text-navy-800 text-sm mb-5 leading-relaxed">
                                     Speak directly with a specialist in {area.title.split(' ')[0]} law today.
                                 </p>
-                                <Link href="/book-consultation" className="block w-full text-center bg-[#683030] hover:bg-[#572929] text-white font-semibold px-5 py-3 rounded-sm transition-colors text-sm uppercase tracking-wide">
+                                <Link href="/book-consultation" className="block w-full text-center bg-navy-600 hover:bg-navy-700 text-white font-semibold px-5 py-3 rounded-sm transition-colors text-sm uppercase tracking-wide">
                                     Schedule Now
                                 </Link>
                             </div>
@@ -347,7 +347,7 @@ export default function PracticeArea({ slug, area: managedArea }: Props) {
                                 <h3 className="font-serif text-navy-950 text-lg font-semibold mb-4">Contact Us</h3>
                                 <div className="space-y-3">
                                     <a href="tel:+255718694863" className="flex items-center gap-3 text-gray-600 hover:text-gold-600 transition-colors group">
-                                        <div className="w-9 h-9 rounded-sm bg-[#683030] group-hover:bg-gold-500 flex items-center justify-center transition-colors flex-shrink-0">
+                                        <div className="w-9 h-9 rounded-sm bg-navy-600 group-hover:bg-gold-500 flex items-center justify-center transition-colors flex-shrink-0">
                                             <svg className="w-4 h-4 text-gold-400 group-hover:text-white" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
                                                 <path strokeLinecap="round" strokeLinejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
                                             </svg>
@@ -355,7 +355,7 @@ export default function PracticeArea({ slug, area: managedArea }: Props) {
                                         <span className="text-sm font-medium">+255 7１８ ６９４ ８６３</span>
                                     </a>
                                     <a href="mailto:info@trill.co.tz" className="flex items-center gap-3 text-gray-600 hover:text-gold-600 transition-colors group">
-                                        <div className="w-9 h-9 rounded-sm bg-[#683030] group-hover:bg-gold-500 flex items-center justify-center transition-colors flex-shrink-0">
+                                        <div className="w-9 h-9 rounded-sm bg-navy-600 group-hover:bg-gold-500 flex items-center justify-center transition-colors flex-shrink-0">
                                             <svg className="w-4 h-4 text-gold-400 group-hover:text-white" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
                                                 <path strokeLinecap="round" strokeLinejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                                             </svg>

@@ -7,6 +7,7 @@ interface Block {
     label: string
     value: string | null
     group: string
+    type: 'text' | 'image'
 }
 
 export default function ContentBlocksIndex({ blocks }: { blocks: Block[] }) {
@@ -26,9 +27,18 @@ export default function ContentBlocksIndex({ blocks }: { blocks: Block[] }) {
                         {blocks.map(block => (
                             <tr key={block.id}>
                                 <td className="px-5 py-4">
-                                    <p className="font-medium text-navy-950">{block.label}</p>
-                                    <p className="text-xs text-gray-400">{block.key}</p>
-                                    <p className="text-xs text-gray-500 mt-1 line-clamp-1">{block.value}</p>
+                                    <div className="flex items-center gap-3">
+                                        {block.type === 'image' && (
+                                            block.value
+                                                ? <img src={block.value} alt="" className="w-14 h-10 object-cover rounded-sm border border-gray-200 flex-shrink-0" />
+                                                : <span className="w-14 h-10 rounded-sm border border-dashed border-gray-200 flex-shrink-0" />
+                                        )}
+                                        <div>
+                                            <p className="font-medium text-navy-950">{block.label}</p>
+                                            <p className="text-xs text-gray-400">{block.key}</p>
+                                            {block.type !== 'image' && <p className="text-xs text-gray-500 mt-1 line-clamp-1">{block.value}</p>}
+                                        </div>
+                                    </div>
                                 </td>
                                 <td className="px-5 py-4 text-gray-500 hidden md:table-cell">{block.group}</td>
                                 <td className="px-5 py-4 text-right">

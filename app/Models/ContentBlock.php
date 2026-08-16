@@ -15,5 +15,6 @@ class ContentBlock extends Model
         'label',
         'value',
         'group',
+        'type',
     ];
 }

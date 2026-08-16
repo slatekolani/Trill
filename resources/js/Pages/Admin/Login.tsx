@@ -17,7 +17,7 @@ export default function AdminLogin() {
         <>
             <Head title="Admin Login — Trill & Associates Advocates" />
 
-            <div className="min-h-screen bg-[#2f2526] flex items-center justify-center px-4">
+            <div className="min-h-screen bg-navy-900 flex items-center justify-center px-4">
                 <div className="w-full max-w-md">
 
                     {/* Logo */}
@@ -80,7 +80,7 @@ export default function AdminLogin() {
                             <button
                                 type="submit"
                                 disabled={processing}
-                                className="w-full bg-[#683030] hover:bg-[#572929] disabled:opacity-60 text-white font-semibold py-3 rounded-sm transition-colors text-sm uppercase tracking-wide"
+                                className="w-full bg-navy-600 hover:bg-navy-700 disabled:opacity-60 text-white font-semibold py-3 rounded-sm transition-colors text-sm uppercase tracking-wide"
                             >
                                 {processing ? 'Signing in…' : 'Sign In'}
                             </button>

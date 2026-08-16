@@ -177,7 +177,7 @@ export default function Navbar() {
         viewAllLabel: string
     }) => (
         <div className="h-full bg-gold-50 p-5">
-            <div className="relative mb-5 h-44 overflow-hidden border border-gold-200 bg-[#683030]">
+            <div className="relative mb-5 h-44 overflow-hidden border border-gold-200 bg-navy-600">
                 {item?.image_url ? (
                     <img
                         key={item.href}
@@ -192,12 +192,12 @@ export default function Navbar() {
                         }}
                     />
                 ) : (
-                    <div className="flex h-full w-full items-center justify-center bg-[#2f2526] px-8 text-center">
+                    <div className="flex h-full w-full items-center justify-center bg-navy-900 px-8 text-center">
                         <span className="font-serif text-2xl font-semibold leading-tight text-gold-200">{item?.label ?? eyebrow}</span>
                     </div>
                 )}
-                <div className="absolute inset-0 bg-gradient-to-t from-[#241313]/85 via-[#241313]/10 to-transparent" />
-                <span className="absolute left-4 top-4 border border-gold-300/50 bg-[#241313]/70 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.24em] text-gold-200">
+                <div className="absolute inset-0 bg-gradient-to-t from-navy-950/85 via-navy-950/10 to-transparent" />
+                <span className="absolute left-4 top-4 border border-gold-300/50 bg-navy-950/70 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.24em] text-gold-200">
                     {eyebrow}
                 </span>
             </div>
@@ -244,12 +244,49 @@ export default function Navbar() {
     return (
         <header
             ref={navRef}
-            className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-                scrolled
-                    ? 'bg-gold-50 border-b border-gold-200 shadow-sm py-2'
-                    : 'bg-gold-100 border-b border-gold-200 shadow-sm py-4'
+            className={`fixed top-0 left-0 right-0 z-50 border-b border-gold-200 shadow-sm transition-colors duration-500 ${
+                scrolled ? 'bg-gold-50 py-2' : 'bg-gold-100 py-4'
             }`}
         >
+            {/* Top utility bar */}
+            <div
+                className={`hidden lg:block overflow-hidden bg-navy-950 transition-all duration-500 ${
+                    scrolled ? 'max-h-0 opacity-0 -mt-2 mb-2' : 'max-h-12 opacity-100 -mt-4 mb-4'
+                }`}
+            >
+                <div className="max-w-7xl mx-auto flex items-center justify-between px-4 sm:px-6 lg:px-8 py-2 text-[11px] tracking-[0.08em] text-gold-100/75">
+                    <div className="flex items-center gap-6">
+                        <span className="flex items-center gap-2">
+                            <svg className="h-3 w-3 text-gold-400" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
+                                <path strokeLinecap="round" strokeLinejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                                <path strokeLinecap="round" strokeLinejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                            </svg>
+                            18th Floor, Rita Tower &middot; Dar es Salaam, Tanzania
+                        </span>
+                        <span className="hidden xl:flex items-center gap-2">
+                            <svg className="h-3 w-3 text-gold-400" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
+                                <path strokeLinecap="round" strokeLinejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                            Mon &ndash; Fri: 8:00 &ndash; 17:00 EAT
+                        </span>
+                    </div>
+                    <div className="flex items-center gap-6">
+                        <a href="tel:+255718694863" className="flex items-center gap-2 transition-colors hover:text-gold-300">
+                            <svg className="h-3 w-3 text-gold-400" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
+                                <path strokeLinecap="round" strokeLinejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                            </svg>
+                            +255 718 694 863
+                        </a>
+                        <a href="mailto:info@trill.co.tz" className="flex items-center gap-2 transition-colors hover:text-gold-300">
+                            <svg className="h-3 w-3 text-gold-400" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
+                                <path strokeLinecap="round" strokeLinejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                            </svg>
+                            info@trill.co.tz
+                        </a>
+                    </div>
+                </div>
+            </div>
+
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
 
                 {/* Logo */}
@@ -464,7 +501,7 @@ export default function Navbar() {
                     {/* Book Consultation CTA */}
                     <Link
                         href="/book-consultation"
-                        className="ml-2 inline-flex items-center gap-2 bg-[#683030] hover:bg-[#572929] text-white font-semibold px-5 py-2.5 rounded-sm transition-all duration-300 tracking-wide uppercase text-xs"
+                        className="ml-2 inline-flex items-center gap-2 bg-navy-600 hover:bg-navy-800 text-white font-medium px-5 py-2.5 rounded-none transition-all duration-300 tracking-[0.14em] uppercase text-xs"
                     >
                         <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth={2} viewBox="0 0 24 24">
                             <path strokeLinecap="round" strokeLinejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5" />
@@ -480,9 +517,9 @@ export default function Navbar() {
                     aria-label="Toggle menu"
                 >
                     <div className="w-6 flex flex-col gap-1.5">
-                        <span className={`block h-0.5 bg-[#683030] transition-all duration-300 ${menuOpen ? 'rotate-45 translate-y-2' : ''}`} />
-                        <span className={`block h-0.5 bg-[#683030] transition-all duration-300 ${menuOpen ? 'opacity-0' : ''}`} />
-                        <span className={`block h-0.5 bg-[#683030] transition-all duration-300 ${menuOpen ? '-rotate-45 -translate-y-2' : ''}`} />
+                        <span className={`block h-0.5 bg-navy-600 transition-all duration-300 ${menuOpen ? 'rotate-45 translate-y-2' : ''}`} />
+                        <span className={`block h-0.5 bg-navy-600 transition-all duration-300 ${menuOpen ? 'opacity-0' : ''}`} />
+                        <span className={`block h-0.5 bg-navy-600 transition-all duration-300 ${menuOpen ? '-rotate-45 -translate-y-2' : ''}`} />
                     </div>
                 </button>
             </div>

@@ -121,7 +121,7 @@ export default function AdminLayout({ children, title }: Props) {
         <div className="min-h-screen bg-gray-100 flex">
 
             {/* ── SIDEBAR ── */}
-            <aside className={`fixed inset-y-0 left-0 z-50 w-64 bg-[#2f2526] flex flex-col transform transition-transform duration-300 lg:translate-x-0 ${sidebarOpen ? 'translate-x-0' : '-translate-x-full'}`}>
+            <aside className={`fixed inset-y-0 left-0 z-50 w-64 bg-navy-900 flex flex-col transform transition-transform duration-300 lg:translate-x-0 ${sidebarOpen ? 'translate-x-0' : '-translate-x-full'}`}>
 
                 {/* Brand */}
                 <div className="px-5 py-5 border-b border-white/10">

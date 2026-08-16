@@ -3,6 +3,7 @@ import Seo from '@/Components/Seo'
 import { FormEvent } from 'react'
 import MainLayout from '@/Layouts/MainLayout'
 import PageHero from '@/Components/PageHero'
+import { block } from '@/lib/content'
 
 const contactDetails = [
     {
@@ -117,11 +118,11 @@ export default function Contact() {
             />
 
             <PageHero
-                eyebrow="Reach Out"
-                title="Contact"
-                accent="Our Team"
-                description={contentBlocks.contact_hero_text ?? 'Whether you need legal advice, wish to schedule a consultation, or have questions about our services, we are here to help. Reach out to us today.'}
-                image="https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=1920&q=80"
+                eyebrow={block(contentBlocks, 'contact_hero_eyebrow', 'Reach Out')}
+                title={block(contentBlocks, 'contact_hero_heading', 'Contact')}
+                accent={block(contentBlocks, 'contact_hero_subheading', 'Our Team')}
+                description={block(contentBlocks, 'contact_hero_text', 'Whether you need legal advice, wish to schedule a consultation, or have questions about our services, we are here to help. Reach out to us today.')}
+                image={block(contentBlocks, 'contact_hero_image', 'https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=1920&q=80')}
                 imageAlt="Professional consultation"
                 current="Contact Us"
             />
@@ -135,7 +136,7 @@ export default function Contact() {
                                 key={item.title}
                                 className="editorial-panel p-6 transition-all duration-300 group hover:border-gold-400"
                             >
-                                <div className="w-12 h-12 rounded-sm bg-[#683030] text-white flex items-center justify-center mb-4 group-hover:bg-gold-500 transition-colors duration-300">
+                                <div className="w-12 h-12 rounded-sm bg-navy-600 text-white flex items-center justify-center mb-4 group-hover:bg-gold-500 transition-colors duration-300">
                                     {item.icon}
                                 </div>
                                 <h3 className="font-serif text-navy-950 text-lg font-semibold mb-3">{item.title}</h3>

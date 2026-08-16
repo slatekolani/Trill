@@ -255,7 +255,7 @@ export default function PracticeAreas({ practiceAreas: managedPracticeAreas = []
                 title={block(contentBlocks, 'practice_hero_heading', 'Practice Areas &')}
                 accent={block(contentBlocks, 'practice_hero_subheading', 'Sectors Served')}
                 description={block(contentBlocks, 'practice_hero_text', '17 specialised practice areas and 8 industry sectors, with comprehensive legal expertise covering every aspect of Tanzanian and international law.')}
-                image="https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=1920&q=80"
+                image={block(contentBlocks, 'practice_hero_image', 'https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=1920&q=80')}
                 imageAlt="Legal practice"
                 current={block(contentBlocks, 'practice_breadcrumb', 'Practice Areas')}
             />
@@ -283,15 +283,15 @@ export default function PracticeAreas({ practiceAreas: managedPracticeAreas = []
                                 href={area.href}
                                 className="group relative flex min-h-[360px] flex-col overflow-hidden border-b border-r border-gold-200 bg-white transition-all duration-300 hover:bg-gold-50"
                             >
-                                <div className="relative h-40 overflow-hidden bg-[#683030]">
+                                <div className="relative h-40 overflow-hidden bg-navy-600">
                                     {area.img ? (
-                                        <img src={area.img} alt={area.title} className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                                        <img src={area.img} alt={area.title} className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" decoding="async" />
                                     ) : (
                                         <div className="w-full h-full flex items-center justify-center text-gold-400">
                                             {area.icon}
                                         </div>
                                     )}
-                                    <div className="absolute inset-0 bg-[#683030]/18" />
+                                    <div className="absolute inset-0 bg-navy-600/18" />
                                 </div>
                                 <div className="p-7 flex flex-col flex-1">
                                     <h3 className="font-serif text-navy-950 text-lg font-semibold mb-3 leading-snug group-hover:text-gold-700 transition-colors duration-300">
