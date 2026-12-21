@@ -207,6 +207,14 @@ export default function Footer() {
                         <Link href="/about" className="hover:text-gold-300 transition-colors">About</Link>
                         <Link href="/contact" className="hover:text-gold-300 transition-colors">Contact</Link>
                         <Link href="/insights" className="hover:text-gold-300 transition-colors">Legal Insights</Link>
+                        <a
+                            href="https://trill-practice-desk.faithfulcrayon256.chatgpt.site/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="hover:text-gold-300 transition-colors"
+                        >
+                            Staff Portal
+                        </a>
                     </div>
                 </div>
                 <div className="pt-4 text-center">
